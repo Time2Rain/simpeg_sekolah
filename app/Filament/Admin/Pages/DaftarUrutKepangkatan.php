@@ -142,7 +142,7 @@ class DaftarUrutKepangkatan extends Page implements HasTable
                 // Urutan DUK: Status (PNS > PPPK > PTT > GTT) → Pangkat/Golongan (tertinggi) → TMT (terlama) → Usia (tertua)
                 return $query
                     ->join('status_kepegawaian', function ($join) {
-                        $join->on('pegawai.id', '=', 'status_kepegawaian.pegawai_id')
+                        $join->on('pegawai.user_id', '=', 'status_kepegawaian.pegawai_id')
                             ->where('status_kepegawaian.is_current', true);
                     })
                     ->orderByRaw("FIELD(status_kepegawaian.jenis_status, 'PNS', 'PPPK', 'PTT', 'GTT')")

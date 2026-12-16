@@ -24,6 +24,55 @@ class PegawaiForm
                     Tabs\Tab::make('Data Pribadi')
                         ->icon('heroicon-o-user')
                         ->schema([
+                            Section::make('Akun User')
+                                ->columns(1)
+                                ->schema([
+                                    Select::make('user_id')
+                                        ->label('Pilih User Account')
+                                        ->required()
+                                        ->relationship(
+                                            name: 'user',
+                                            titleAttribute: 'name',
+                                            modifyQueryUsing: fn ($query) => $query
+                                                ->whereDoesntHave('pegawai')
+                                                ->orderBy('name')
+                                        )
+                                        ->getOptionLabelFromRecordUsing(fn ($record) => 
+                                            $record->name . ' (' . $record->email . ')'
+                                        )
+                                        ->searchable(['name', 'email'])
+                                        ->preload()
+                                        ->createOptionForm([
+                                            TextInput::make('name')
+                                                ->label('Nama')
+                                                ->required()
+                                                ->maxLength(255),
+                                            TextInput::make('email')
+                                                ->label('Email')
+                                                ->email()
+                                                ->required()
+                                                ->unique('users', 'email')
+                                                ->maxLength(255),
+                                            TextInput::make('password')
+                                                ->label('Password')
+                                                ->password()
+                                                ->required()
+                                                ->minLength(8)
+                                                ->dehydrateStateUsing(fn ($state) => bcrypt($state)),
+                                            Select::make('roles')
+                                                ->label('Role')
+                                                ->relationship('roles', 'name')
+                                                ->default('guru')
+                                                ->required()
+                                                ->native(false),
+                                        ])
+                                        ->helperText('Pilih user yang akan dijadikan pegawai. User harus sudah ada atau buat baru.')
+                                        ->columnSpanFull()
+                                        ->hiddenOn('edit')
+                                        ->disabled(fn ($context) => $context === 'edit'),
+                                ])
+                                ->visibleOn('create'),
+
                             Section::make('Identitas')
                                 ->columns(2)
                                 ->schema([
