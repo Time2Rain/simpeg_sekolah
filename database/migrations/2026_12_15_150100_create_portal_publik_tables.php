@@ -18,7 +18,8 @@ return new class extends Migration
             $table->time('jam_mulai');
             $table->time('jam_selesai');
             $table->string('mata_pelajaran');
-            $table->foreignId('pegawai_id')->nullable()->constrained('pegawai')->nullOnDelete();
+            $table->unsignedBigInteger('pegawai_id')->nullable();
+            $table->foreign('pegawai_id')->references('user_id')->on('pegawai')->nullOnDelete();
             $table->string('ruang')->nullable();
             $table->enum('status_publikasi', ['draft', 'terbit', 'ditarik'])->default('draft');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();

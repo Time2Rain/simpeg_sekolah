@@ -9,9 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pegawai', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->nullable()->unique()
-                ->constrained('users')->nullOnDelete();
+            // user_id sebagai PRIMARY KEY sekaligus FOREIGN KEY
+            $table->foreignId('user_id')->primary()
+                ->constrained('users')->cascadeOnDelete();
             $table->string('nik', 16)->unique();
             $table->string('nuptk', 16)->nullable()->unique();
             $table->string('nip', 18)->nullable()->unique();
@@ -34,7 +34,8 @@ return new class extends Migration
 
         Schema::create('riwayat_pendidikan', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pegawai_id')->constrained('pegawai')->cascadeOnDelete();
+            $table->unsignedBigInteger('pegawai_id');
+            $table->foreign('pegawai_id')->references('user_id')->on('pegawai')->cascadeOnDelete();
             $table->enum('jenjang', ['SD', 'SMP', 'SMA/SMK', 'D1', 'D2', 'D3', 'D4', 'S1', 'S2', 'S3']);
             $table->string('institusi');
             $table->string('jurusan')->nullable();
@@ -47,7 +48,8 @@ return new class extends Migration
 
         Schema::create('status_kepegawaian', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pegawai_id')->constrained('pegawai')->restrictOnDelete();
+            $table->unsignedBigInteger('pegawai_id');
+            $table->foreign('pegawai_id')->references('user_id')->on('pegawai')->restrictOnDelete();
             $table->enum('jenis_status', ['PNS', 'PPPK', 'PTT', 'GTT']);
             $table->string('jabatan');
             $table->string('pangkat_golongan')->nullable();
@@ -69,7 +71,8 @@ return new class extends Migration
 
         Schema::create('dokumen', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pegawai_id')->constrained('pegawai')->restrictOnDelete();
+            $table->unsignedBigInteger('pegawai_id');
+            $table->foreign('pegawai_id')->references('user_id')->on('pegawai')->restrictOnDelete();
             $table->foreignId('jenis_dokumen_id')->constrained('jenis_dokumen')->restrictOnDelete();
             $table->string('nomor_dokumen')->nullable();
             $table->date('tanggal_dokumen')->nullable();

@@ -13,7 +13,10 @@ class Pegawai extends Model
     use SoftDeletes;
 
     protected $table = 'pegawai';
-    protected $guarded = ['id'];
+    protected $primaryKey = 'user_id';
+    public $incrementing = false;
+    protected $keyType = 'int';
+    protected $guarded = [];
 
     protected function casts(): array
     {

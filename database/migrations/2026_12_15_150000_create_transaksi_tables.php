@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('mutasi', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pegawai_id')->constrained('pegawai')->restrictOnDelete();
+            $table->unsignedBigInteger('pegawai_id');
+            $table->foreign('pegawai_id')->references('user_id')->on('pegawai')->restrictOnDelete();
             $table->enum('jenis_mutasi', ['masuk', 'keluar', 'pindah_internal']);
             $table->date('tanggal_mutasi');
             $table->string('nomor_sk');
@@ -31,7 +32,8 @@ return new class extends Migration
 
         Schema::create('pensiun', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pegawai_id')->unique()->constrained('pegawai')->restrictOnDelete();
+            $table->unsignedBigInteger('pegawai_id')->unique();
+            $table->foreign('pegawai_id')->references('user_id')->on('pegawai')->restrictOnDelete();
             $table->enum('jenis_pensiun', ['bup', 'permintaan_sendiri', 'uzur', 'lainnya']);
             $table->date('tanggal_pensiun');
             $table->string('nomor_sk');

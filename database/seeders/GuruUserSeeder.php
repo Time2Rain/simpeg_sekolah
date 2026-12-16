@@ -34,7 +34,37 @@ class GuruUserSeeder extends Seeder
 
             $guru->assignRole('guru');
 
-            $this->command->info('✅ User Guru berhasil dibuat!');
+            // Buat data pegawai dengan user_id sebagai PK
+            $pegawai = \App\Models\Pegawai::create([
+                'user_id' => $guru->id,
+                'nik' => '1234567890123456',
+                'nip' => '199001012020121001',
+                'nuptk' => '1234567890123456',
+                'nama_lengkap' => 'Test Guru',
+                'gelar_depan' => null,
+                'gelar_belakang' => 'S.Pd',
+                'tempat_lahir' => 'Jakarta',
+                'tanggal_lahir' => '1990-01-01',
+                'jenis_kelamin' => 'L',
+                'agama' => 'Islam',
+                'alamat' => 'Jl. Test No. 123',
+                'no_hp' => '081234567890',
+                'email' => 'guru@simpeg.test',
+                'status_aktif' => 'aktif',
+            ]);
+
+            // Buat status kepegawaian
+            \App\Models\StatusKepegawaian::create([
+                'pegawai_id' => $pegawai->user_id,
+                'jenis_status' => 'PNS',
+                'jabatan' => 'Guru Mata Pelajaran',
+                'pangkat_golongan' => 'III/a - Penata Muda',
+                'nomor_sk' => 'SK-001/2020',
+                'tmt' => '2020-01-01',
+                'is_current' => true,
+            ]);
+
+            $this->command->info('✅ User Guru & Data Pegawai berhasil dibuat!');
             $this->command->info('Email: guru@simpeg.test');
             $this->command->info('Password: password');
         } else {
