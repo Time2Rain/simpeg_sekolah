@@ -7,7 +7,7 @@ use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Infolists;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -128,32 +128,32 @@ class GaleriResource extends Resource
     {
         return $schema
             ->schema([
-                Infolists\Components\Section::make()
+                Components\Section::make()
                     ->schema([
-                        Infolists\Components\ImageEntry::make('file')
+                        Components\ImageEntry::make('file')
                             ->label('Foto')
                             ->columnSpanFull()
                             ->height(400),
 
-                        Infolists\Components\TextEntry::make('judul')
+                        Components\TextEntry::make('judul')
                             ->label('Judul')
                             ->weight('bold')
                             ->size('lg')
                             ->columnSpanFull(),
 
-                        Infolists\Components\TextEntry::make('deskripsi')
+                        Components\TextEntry::make('deskripsi')
                             ->label('Deskripsi')
                             ->placeholder('-')
                             ->columnSpanFull(),
 
-                        Infolists\Components\TextEntry::make('kategori')
+                        Components\TextEntry::make('kategori')
                             ->badge()
                             ->color('info'),
 
-                        Infolists\Components\TextEntry::make('tanggal_kegiatan')
+                        Components\TextEntry::make('tanggal_kegiatan')
                             ->date('d/m/Y'),
 
-                        Infolists\Components\IconEntry::make('memuat_siswa')
+                        Components\IconEntry::make('memuat_siswa')
                             ->label('Memuat Siswa')
                             ->boolean()
                             ->trueIcon('heroicon-o-user-group')
@@ -161,7 +161,7 @@ class GaleriResource extends Resource
                             ->trueColor('danger')
                             ->falseColor('success'),
 
-                        Infolists\Components\TextEntry::make('visibilitas')
+                        Components\TextEntry::make('visibilitas')
                             ->badge()
                             ->color(fn (string $state): string => 
                                 $state === 'publik' ? 'success' : 'warning'
@@ -170,10 +170,10 @@ class GaleriResource extends Resource
                                 $state === 'publik' ? 'Publik' : 'Hanya Guru'
                             ),
 
-                        Infolists\Components\TextEntry::make('pembuat.name')
+                        Components\TextEntry::make('pembuat.name')
                             ->label('Dibuat Oleh'),
 
-                        Infolists\Components\TextEntry::make('diterbitkan_pada')
+                        Components\TextEntry::make('diterbitkan_pada')
                             ->label('Diterbitkan')
                             ->dateTime('d/m/Y H:i'),
                     ])

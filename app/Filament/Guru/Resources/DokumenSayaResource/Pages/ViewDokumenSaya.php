@@ -3,7 +3,7 @@
 namespace App\Filament\Guru\Resources\DokumenSayaResource\Pages;
 
 use App\Filament\Guru\Resources\DokumenSayaResource;
-use Filament\Infolists;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Filament\Resources\Pages\ViewRecord;
 
@@ -15,14 +15,14 @@ class ViewDokumenSaya extends ViewRecord
     {
         return $schema
             ->schema([
-                Infolists\Components\Section::make('Informasi Dokumen')
+                Components\Section::make('Informasi Dokumen')
                     ->schema([
-                        Infolists\Components\TextEntry::make('jenisDokumen.nama')
+                        Components\TextEntry::make('jenisDokumen.nama')
                             ->label('Jenis Dokumen')
                             ->badge()
                             ->color('info'),
 
-                        Infolists\Components\TextEntry::make('nomor_dokumen')
+                        Components\TextEntry::make('nomor_dokumen')
                             ->label('Nomor Dokumen')
                             ->placeholder('-')
                             ->copyable(),

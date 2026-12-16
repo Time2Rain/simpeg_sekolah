@@ -3,17 +3,17 @@
 namespace App\Filament\Guru\Pages;
 
 use App\Models\Pegawai;
-use Filament\Infolists\Components\RepeatableEntry;
-use Filament\Infolists\Components\Section;
-use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\RepeatableEntry;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Pages\Page;
-use Filament\Infolists\Concerns\InteractsWithInfolists;
-use Filament\Infolists\Contracts\HasInfolists;
+use Filament\Schemas\Concerns\InteractsWithSchemas;
+use Filament\Schemas\Contracts\HasSchemas;
 
-class ProfilSaya extends Page implements HasInfolists
+class ProfilSaya extends Page implements HasSchemas
 {
-    use InteractsWithInfolists;
+    use InteractsWithSchemas;
 
     protected static \BackedEnum | string | null $navigationIcon = 'heroicon-o-user-circle';
 

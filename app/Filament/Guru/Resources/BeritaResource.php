@@ -7,7 +7,7 @@ use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Infolists;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -109,28 +109,28 @@ class BeritaResource extends Resource
     {
         return $schema
             ->schema([
-                Infolists\Components\Section::make()
+                Components\Section::make()
                     ->schema([
-                        Infolists\Components\ImageEntry::make('gambar_sampul')
+                        Components\ImageEntry::make('gambar_sampul')
                             ->label('Gambar Sampul')
                             ->defaultImageUrl(url('/images/default-news.png'))
                             ->columnSpanFull(),
 
-                        Infolists\Components\TextEntry::make('judul')
+                        Components\TextEntry::make('judul')
                             ->label('Judul')
                             ->weight('bold')
                             ->size('lg')
                             ->columnSpanFull(),
 
-                        Infolists\Components\TextEntry::make('ringkasan')
+                        Components\TextEntry::make('ringkasan')
                             ->label('Ringkasan')
                             ->columnSpanFull(),
 
-                        Infolists\Components\TextEntry::make('kategori')
+                        Components\TextEntry::make('kategori')
                             ->badge()
                             ->color('info'),
 
-                        Infolists\Components\TextEntry::make('visibilitas')
+                        Components\TextEntry::make('visibilitas')
                             ->badge()
                             ->color(fn (string $state): string => 
                                 $state === 'publik' ? 'success' : 'warning'
@@ -139,14 +139,14 @@ class BeritaResource extends Resource
                                 $state === 'publik' ? 'Publik' : 'Hanya Guru'
                             ),
 
-                        Infolists\Components\TextEntry::make('pembuat.name')
+                        Components\TextEntry::make('pembuat.name')
                             ->label('Dibuat Oleh'),
 
-                        Infolists\Components\TextEntry::make('diterbitkan_pada')
+                        Components\TextEntry::make('diterbitkan_pada')
                             ->label('Diterbitkan')
                             ->dateTime('d/m/Y H:i'),
 
-                        Infolists\Components\TextEntry::make('isi')
+                        Components\TextEntry::make('isi')
                             ->label('Isi Berita')
                             ->html()
                             ->columnSpanFull(),
