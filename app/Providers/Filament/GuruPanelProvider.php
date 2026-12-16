@@ -28,7 +28,6 @@ class GuruPanelProvider extends PanelProvider
             ->brandName('SIMPEG Sekolah - Guru')
             ->login()
             ->passwordReset()
-            ->emailVerification()
             ->colors([
                 'primary' => Color::Amber,
             ])
