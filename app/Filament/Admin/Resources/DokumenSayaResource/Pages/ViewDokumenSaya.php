@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Filament\Guru\Resources\DokumenSayaResource\Pages;
+namespace App\Filament\Admin\Resources\DokumenSayaResource\Pages;
 
-use App\Filament\Guru\Resources\DokumenSayaResource;
-use Filament\Schemas\Components;
+use App\Filament\Admin\Resources\DokumenSayaResource;
+use Filament\Infolists\Components\Section;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Resources\Pages\ViewRecord;
 

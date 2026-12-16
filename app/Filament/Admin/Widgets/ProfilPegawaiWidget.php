@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Guru\Widgets;
+namespace App\Filament\Admin\Widgets;
 
 use App\Models\Pegawai;
 use Filament\Widgets\Widget;

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Guru\Resources\DokumenSayaResource\Pages;
+namespace App\Filament\Admin\Resources\DokumenSayaResource\Pages;
 
-use App\Filament\Guru\Resources\DokumenSayaResource;
+use App\Filament\Admin\Resources\DokumenSayaResource;
 use Filament\Resources\Pages\ListRecords;
 
 class ListDokumenSayas extends ListRecords

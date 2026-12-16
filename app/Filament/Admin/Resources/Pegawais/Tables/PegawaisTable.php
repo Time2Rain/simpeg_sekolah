@@ -181,9 +181,18 @@ class PegawaisTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                EditAction::make(),
-                DeleteAction::make(),
+                EditAction::make()
+                    ->visible(fn() => auth()->user()->hasAnyRole([
+                        'super_admin',
+                        'admin_kepegawaian'
+                    ])),
+                DeleteAction::make()
+                    ->visible(fn() => auth()->user()->hasRole('super_admin')),
                 RestoreAction::make()
+                    ->visible(fn() => auth()->user()->hasAnyRole([
+                        'super_admin',
+                        'admin_kepegawaian'
+                    ]))
                     ->successNotification(
                         \Filament\Notifications\Notification::make()
                             ->success()
@@ -191,6 +200,7 @@ class PegawaisTable
                             ->body('Data pegawai telah dikembalikan.')
                     ),
                 ForceDeleteAction::make()
+                    ->visible(fn() => auth()->user()->hasRole('super_admin'))
                     ->requiresConfirmation()
                     ->modalHeading('Hapus Permanen Data Pegawai?')
                     ->modalDescription(fn ($record) => 

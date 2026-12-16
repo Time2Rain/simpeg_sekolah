@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Guru\Resources;
+namespace App\Filament\Admin\Resources;
 
 use App\Models\Dokumen;
 use Filament\Actions\Action;
@@ -27,6 +27,11 @@ class DokumenSayaResource extends Resource
     protected static ?string $pluralModelLabel = 'Dokumen Saya';
 
     protected static ?string $slug = 'dokumen-saya';
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return auth()->user()->hasRole('guru');
+    }
 
     public static function table(Table $table): Table
     {
@@ -136,8 +141,8 @@ class DokumenSayaResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => \App\Filament\Guru\Resources\DokumenSayaResource\Pages\ListDokumenSayas::route('/'),
-            'view' => \App\Filament\Guru\Resources\DokumenSayaResource\Pages\ViewDokumenSaya::route('/{record}'),
+            'index' => \App\Filament\Admin\Resources\DokumenSayaResource\Pages\ListDokumenSayas::route('/'),
+            'view' => \App\Filament\Admin\Resources\DokumenSayaResource\Pages\ViewDokumenSaya::route('/{record}'),
         ];
     }
 

@@ -1,21 +1,21 @@
 <?php
 
-namespace App\Filament\Guru\Pages;
+namespace App\Filament\Admin\Pages;
 
 use App\Models\Pegawai;
 use App\Models\StatusKepegawaian;
-use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\RepeatableEntry;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\TextEntry;
+use Filament\Infolists\Components\Grid;
+use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\Section;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Pages\Page;
-use Filament\Schemas\Concerns\InteractsWithSchemas;
-use Filament\Schemas\Contracts\HasSchemas;
+use Filament\Infolists\Concerns\InteractsWithInfolists;
+use Filament\Infolists\Contracts\HasInfolists;
 
-class StatusSaya extends Page implements HasSchemas
+class StatusSaya extends Page implements HasInfolists
 {
-    use InteractsWithSchemas;
+    use InteractsWithInfolists;
 
     protected static \BackedEnum | string | null $navigationIcon = 'heroicon-o-briefcase';
 
@@ -28,6 +28,11 @@ class StatusSaya extends Page implements HasSchemas
     protected static ?string $navigationLabel = 'Status Kepegawaian';
 
     protected static ?string $title = 'Riwayat Status Kepegawaian';
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return auth()->user()->hasRole('guru');
+    }
 
     public ?Pegawai $pegawai = null;
 

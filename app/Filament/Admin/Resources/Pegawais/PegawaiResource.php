@@ -97,6 +97,41 @@ class PegawaiResource extends Resource
         return ['nama_lengkap', 'nik', 'nip', 'nuptk', 'email'];
     }
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        // Visible untuk admin & guru
+        return auth()->user()->hasAnyRole([
+            'super_admin',
+            'admin_kepegawaian',
+            'kepala_sekolah',
+            'guru'
+        ]);
+    }
+
+    public static function canCreate(): bool
+    {
+        // Hanya admin yang bisa create
+        return auth()->user()->hasAnyRole([
+            'super_admin',
+            'admin_kepegawaian'
+        ]);
+    }
+
+    public static function canEdit($record): bool
+    {
+        // Hanya admin yang bisa edit
+        return auth()->user()->hasAnyRole([
+            'super_admin',
+            'admin_kepegawaian'
+        ]);
+    }
+
+    public static function canDelete($record): bool
+    {
+        // Hanya super_admin yang bisa delete
+        return auth()->user()->hasRole('super_admin');
+    }
+
     public static function getGlobalSearchResultDetails($record): array
     {
         return [

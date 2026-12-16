@@ -60,8 +60,7 @@ class User extends Authenticatable implements FilamentUser
         }
 
         return match ($panel->getId()) {
-            'admin' => $this->hasAnyRole(['super_admin', 'admin_kepegawaian', 'kepala_sekolah']),
-            'guru'  => $this->hasRole('guru'), // Email verification tidak wajib untuk testing
+            'admin' => $this->hasAnyRole(['super_admin', 'admin_kepegawaian', 'kepala_sekolah', 'guru']),
             default => false,
         };
     }

@@ -53,13 +53,17 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Akademik'),
                 NavigationGroup::make('Transaksi'),
                 NavigationGroup::make('Laporan'),
+                NavigationGroup::make('Data Saya')
+                    ->icon('heroicon-o-user'),
                 NavigationGroup::make('Konten & Media')->collapsed(),
+                NavigationGroup::make('Support')
+                    ->icon('heroicon-o-chat-bubble-left-right'),
                 NavigationGroup::make('Pengaturan')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\\Filament\\Admin\\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\\Filament\\Admin\\Pages')
             ->pages([
-                Dashboard::class,
+                \App\Filament\Admin\Pages\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\\Filament\\Admin\\Widgets')
             ->widgets([
