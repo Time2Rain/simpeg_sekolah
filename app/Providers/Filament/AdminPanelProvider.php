@@ -2,15 +2,18 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Enums\ThemeMode;
+use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -28,19 +31,30 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('SIMPEG Sekolah - Admin')
+            // ->brandLogo(asset('images/logo-sekolah.svg'))
+            // ->brandLogoHeight('2rem')
+            // ->favicon(asset('images/favicon.png'))
+            ->font('Plus Jakarta Sans')
             ->login()
             ->passwordReset()
             ->databaseNotifications()
+            ->databaseNotificationsPolling('30s')
+            ->spa()
+            ->sidebarCollapsibleOnDesktop()
+            ->maxContentWidth(Width::Full)
+            ->defaultThemeMode(ThemeMode::Light)
             ->colors([
                 'primary' => Color::Indigo,
+                'gray' => Color::Slate,
             ])
             ->navigationGroups([
-                'Master Data',
-                'Transaksi',
-                'Laporan',
-                'Akademik',
-                'Konten & Media',
-                'Pengaturan',
+                NavigationGroup::make('Master Data'),
+                NavigationGroup::make('Kepegawaian'),
+                NavigationGroup::make('Akademik'),
+                NavigationGroup::make('Transaksi'),
+                NavigationGroup::make('Laporan'),
+                NavigationGroup::make('Konten & Media')->collapsed(),
+                NavigationGroup::make('Pengaturan')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\\Filament\\Admin\\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\\Filament\\Admin\\Pages')
@@ -63,7 +77,10 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->plugins([
-                FilamentShieldPlugin::make(),
+                FilamentShieldPlugin::make()
+                    ->navigationGroup('Pengaturan')
+                    ->navigationLabel('Manajemen Role')
+                    ->navigationIcon('heroicon-o-shield-check'),
             ])
             ->authMiddleware([
                 Authenticate::class,
