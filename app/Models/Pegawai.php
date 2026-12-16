@@ -30,42 +30,44 @@ class Pegawai extends Model
 
     public function riwayatPendidikan(): HasMany
     {
-        return $this->hasMany(RiwayatPendidikan::class);
+        return $this->hasMany(RiwayatPendidikan::class, 'pegawai_id', 'user_id');
     }
 
     public function riwayatPendidikanTerakhir(): HasOne
     {
-        return $this->hasOne(RiwayatPendidikan::class)->orderByDesc('tahun_lulus')->latest();
+        return $this->hasOne(RiwayatPendidikan::class, 'pegawai_id', 'user_id')
+            ->orderByDesc('tahun_lulus')->latest();
     }
 
     public function statusKepegawaian(): HasMany
     {
-        return $this->hasMany(StatusKepegawaian::class);
+        return $this->hasMany(StatusKepegawaian::class, 'pegawai_id', 'user_id');
     }
 
     public function statusSaatIni(): HasOne
     {
-        return $this->hasOne(StatusKepegawaian::class)->where('is_current', true);
+        return $this->hasOne(StatusKepegawaian::class, 'pegawai_id', 'user_id')
+            ->where('is_current', true);
     }
 
     public function dokumen(): HasMany
     {
-        return $this->hasMany(Dokumen::class);
+        return $this->hasMany(Dokumen::class, 'pegawai_id', 'user_id');
     }
 
     public function mutasi(): HasMany
     {
-        return $this->hasMany(Mutasi::class);
+        return $this->hasMany(Mutasi::class, 'pegawai_id', 'user_id');
     }
 
     public function pensiun(): HasOne
     {
-        return $this->hasOne(Pensiun::class);
+        return $this->hasOne(Pensiun::class, 'pegawai_id', 'user_id');
     }
 
     public function jadwalPelajaran(): HasMany
     {
-        return $this->hasMany(JadwalPelajaran::class);
+        return $this->hasMany(JadwalPelajaran::class, 'pegawai_id', 'user_id');
     }
 
     public function getNamaBergelarAttribute(): string
