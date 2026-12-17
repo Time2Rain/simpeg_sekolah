@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "simpeg/smkn1-air-gegas",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Sistem Informasi Manajemen Pegawai SMK Negeri 1 Air Gegas",
+    "keywords": ["laravel", "filament", "simpeg", "kepegawaian"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

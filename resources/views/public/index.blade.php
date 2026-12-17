@@ -8,7 +8,7 @@
     <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto text-center">
             <h1 class="text-4xl md:text-5xl font-bold mb-6">
-                Selamat Datang di SIMPEG Sekolah
+                Selamat Datang di SIMPEG SMK Negeri 1 Air Gegas
             </h1>
             <p class="text-xl mb-8 text-blue-100">
                 Sistem Informasi Manajemen Pegawai yang Modern, Efisien, dan Terintegrasi
@@ -202,7 +202,7 @@
 <section class="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
     <div class="container mx-auto px-4 text-center">
         <h2 class="text-3xl font-bold mb-4">Butuh Informasi Lebih Lanjut?</h2>
-        <p class="text-xl text-blue-100 mb-8">Hubungi kami untuk informasi lebih detail tentang SIMPEG Sekolah</p>
+        <p class="text-xl text-blue-100 mb-8">Hubungi kami untuk informasi lebih detail tentang SIMPEG SMK Negeri 1 Air Gegas</p>
         <a href="{{ route('public.kontak') }}" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
             <i class="fas fa-envelope mr-2"></i> Hubungi Kami
         </a>

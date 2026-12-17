@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'Sistem Informasi Manajemen Pegawai Sekolah')">
-    <title>@yield('title', 'SIMPEG Sekolah') - Sistem Informasi Manajemen Pegawai</title>
+    <meta name="description" content="@yield('meta_description', 'Sistem Informasi Manajemen Pegawai SMK Negeri 1 Air Gegas')">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    
+    <title>@yield('title', 'SIMPEG SMK Negeri 1 Air Gegas') - Sistem Informasi Manajemen Pegawai</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,15 +24,13 @@
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between py-4">
                 <!-- Logo & Title -->
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                        <i class="fas fa-school text-white text-xl"></i>
-                    </div>
+                <a href="{{ route('public.home') }}" class="flex items-center space-x-4 hover:opacity-80 transition">
+                    <img src="{{ asset('images/smk1ag.png') }}" alt="Logo SMK Negeri 1 Air Gegas" class="w-12 h-12 object-contain">
                     <div>
-                        <h1 class="text-xl font-bold text-gray-900">SIMPEG Sekolah</h1>
+                        <h1 class="text-xl font-bold text-gray-900">SIMPEG SMK Negeri 1 Air Gegas</h1>
                         <p class="text-sm text-gray-600">Sistem Informasi Manajemen Pegawai</p>
                     </div>
-                </div>
+                </a>
 
                 <!-- Navigation -->
                 <nav class="hidden md:flex space-x-6">
@@ -106,7 +108,10 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- About -->
                 <div>
-                    <h3 class="text-lg font-bold mb-4">SIMPEG Sekolah</h3>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="{{ asset('images/smk1ag.png') }}" alt="Logo SMK Negeri 1 Air Gegas" class="w-10 h-10 object-contain">
+                        <h3 class="text-lg font-bold">SIMPEG SMK Negeri 1 Air Gegas</h3>
+                    </div>
                     <p class="text-gray-400">
                         Sistem Informasi Manajemen Pegawai Sekolah untuk pengelolaan data kepegawaian yang efektif dan efisien.
                     </p>
@@ -135,7 +140,7 @@
             </div>
 
             <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-400">
-                <p>&copy; {{ date('Y') }} SIMPEG Sekolah. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} SIMPEG SMK Negeri 1 Air Gegas. All rights reserved.</p>
             </div>
         </div>
     </footer>

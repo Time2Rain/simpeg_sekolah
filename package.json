@@ -1,5 +1,8 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
+    "name": "simpeg-smkn1-air-gegas",
+    "description": "Sistem Informasi Manajemen Pegawai SMK Negeri 1 Air Gegas",
+    "version": "1.0.0",
     "private": true,
     "type": "module",
     "scripts": {

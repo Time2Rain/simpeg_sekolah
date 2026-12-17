@@ -50,6 +50,43 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
+     * Boot method untuk handle cascade delete
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Ketika user akan dihapus, hapus juga data terkait
+        static::deleting(function ($user) {
+            // Jika user punya pegawai, hapus semua data terkait pegawai
+            if ($user->pegawai) {
+                $pegawai = $user->pegawai;
+                
+                // Hapus status kepegawaian
+                $pegawai->statusKepegawaian()->delete();
+                
+                // Hapus riwayat pendidikan
+                $pegawai->riwayatPendidikan()->delete();
+                
+                // Hapus dokumen
+                $pegawai->dokumen()->delete();
+                
+                // Hapus mutasi
+                $pegawai->mutasi()->delete();
+                
+                // Hapus pensiun
+                $pegawai->pensiun()->delete();
+                
+                // Hapus jadwal pelajaran
+                $pegawai->jadwalPelajaran()->delete();
+                
+                // Akhirnya hapus pegawai
+                $pegawai->delete();
+            }
+        });
+    }
+
+    /**
      * Determine if the user can access the given Filament panel.
      */
     public function canAccessPanel(Panel $panel): bool

@@ -63,12 +63,12 @@
                 <h2 class="text-3xl font-bold text-gray-900 mb-6">Tentang Kami</h2>
                 <div class="prose prose-lg">
                     <p class="text-gray-600 mb-4">
-                        SIMPEG Sekolah adalah sistem informasi manajemen pegawai yang dikembangkan untuk memudahkan 
+                        SIMPEG SMK Negeri 1 Air Gegas adalah sistem informasi manajemen pegawai yang dikembangkan untuk memudahkan 
                         pengelolaan data kepegawaian di lingkungan sekolah. Sistem ini dirancang dengan teknologi modern 
                         dan user-friendly untuk meningkatkan efisiensi administrasi kepegawaian.
                     </p>
                     <p class="text-gray-600 mb-4">
-                        Dengan SIMPEG Sekolah, semua data pegawai mulai dari data pribadi, riwayat pendidikan, 
+                        Dengan SIMPEG SMK Negeri 1 Air Gegas, semua data pegawai mulai dari data pribadi, riwayat pendidikan, 
                         riwayat jabatan, hingga dokumen-dokumen penting dapat dikelola dengan mudah dan aman.
                     </p>
                 </div>
